@@ -1,0 +1,615 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>SISAU - Sistema Integral de Soberanía Alimentaria Urbana</title>
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #FF9800;
+            --secondary-dark: #F57C00;
+            --dark: #212121;
+            --light: #F5F5F5;
+            --gray: #757575;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Navegación */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-highlight {
+            color: var(--secondary-dark);
+            font-weight: 600;
+        }
+        
+        /* Tarjetas de etapas */
+        .stages {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-dark);
+        }
+        
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stage-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .stage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .stage-header {
+            padding: 2rem 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+        
+        .stage-number {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stage-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stage-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .stage-content {
+            padding: 2rem;
+        }
+        
+        .phase-list {
+            list-style: none;
+        }
+        
+        .phase-item {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .phase-item:last-child {
+            border-bottom: none;
+        }
+        
+        .phase-number {
+            background: var(--primary-light);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .phase-text {
+            flex: 1;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        /* Sistema Respiratorio */
+        .respiratory-system {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.05) 0%, rgba(245, 124, 0, 0.02) 100%);
+        }
+        
+        .system-diagram {
+            max-width: 800px;
+            margin: 3rem auto;
+            position: relative;
+        }
+        
+        .system-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .system-title {
+            color: var(--secondary-dark);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .system-icon {
+            font-size: 1.8rem;
+        }
+        
+        /* Características */
+        .features {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            background: #f8f9fa;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            background: #e8f5e8;
+            transform: scale(1.02);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+        
+        .footer-content {
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-tagline {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stage-card {
+                margin-bottom: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+            
+            .stage-header,
+            .stage-content {
+                padding: 1.5rem;
+            }
+            
+            .system-card {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Estilos para modo horizontal en móviles */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                min-height: 120vh;
+            }
+            
+            .stages,
+            .respiratory-system,
+            .features {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Scroll suave y efectos */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--gray);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="nav-container">
+        <div class="nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">🌱</span>
+                <span>SISAU</span>
+            </a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link">Inicio</a>
+                <a href="#stages" class="nav-link">Tres Etapas</a>
+                <a href="#system" class="nav-link">Sistema Respiratorio</a>
+                <a href="#features" class="nav-link">Características</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content animate">
+                <h1>SISTEMA INTEGRAL DE<br>SOBERANÍA ALIMENTARIA URBANA</h1>
+                <p class="hero-subtitle">
+                    Transformando la logística alimentaria de las ciudades mediante un modelo de <span class="hero-highlight">tres pulmones estratégicos</span>
+                </p>
+                <div style="margin-top: 3rem;">
+                    <div style="display: inline-block; background: var(--primary); color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; margin: 0.5rem;">
+                        📊 REGISTRO INTELIGENTE
+                    </div>
+                    <div style="display: inline-block; background: var(--primary-light); color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; margin: 0.5rem;">
+                        ⚡ AUTOMATIZACIÓN
+                    </div>
+                    <div style="display: inline-block; background: var(--secondary); color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: 600; margin: 0.5rem;">
+                        🔄 INTERCAMBIO ESTRATÉGICO
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Desplázate para descubrir</span>
+            <span style="margin-top: 5px;">↓</span>
+        </div>
+    </section>
+
+    <!-- Las Tres Etapas -->
+    <section class="stages" id="stages">
+        <div class="container">
+            <h2 class="section-title">TRES ETAPAS ESTRATÉGICAS</h2>
+            <div class="stages-grid">
+                
+                <!-- Etapa 1 -->
+                <div class="stage-card animate">
+                    <div class="stage-header">
+                        <div class="stage-number">ETAPA 1</div>
+                        <div class="stage-title">PULMÓN DE DATOS</div>
+                        <div class="stage-subtitle">Registro y Diagnóstico Integral</div>
+                    </div>
+                    <div class="stage-content">
+                        <ul class="phase-list">
+                            <li class="phase-item">
+                                <div class="phase-number">1.1</div>
+                                <div class="phase-text">Georreferenciación Territorial Jerárquica</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number">1.2</div>
+                                <div class="phase-text">Censo Nacional de Actores Productivos</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number">1.3</div>
+                                <div class="phase-text">Diagnóstico de Capacidades y Flujos</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number">1.4</div>
+                                <div class="phase-text">Plataforma de Datos Maestra (BDRSA)</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Etapa 2 -->
+                <div class="stage-card animate" style="animation-delay: 0.2s;">
+                    <div class="stage-header" style="background: linear-gradient(135deg, #1565C0 0%, #2196F3 100%);">
+                        <div class="stage-number">ETAPA 2</div>
+                        <div class="stage-title">PULMÓN COMERCIAL</div>
+                        <div class="stage-subtitle">Automatización del Mercado Mayorista</div>
+                    </div>
+                    <div class="stage-content">
+                        <ul class="phase-list">
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: #2196F3;">2.1</div>
+                                <div class="phase-text">Digitalización Total de Operaciones</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: #2196F3;">2.2</div>
+                                <div class="phase-text">Logística Inteligente en Tiempo Real</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: #2196F3;">2.3</div>
+                                <div class="phase-text">Trazabilidad con QR/RFID</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: #2196F3;">2.4</div>
+                                <div class="phase-text">Plataforma B2B y Pagos Unificados</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Etapa 3 -->
+                <div class="stage-card animate" style="animation-delay: 0.4s;">
+                    <div class="stage-header" style="background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary) 100%);">
+                        <div class="stage-number">ETAPA 3</div>
+                        <div class="stage-title">PULMÓN ESTRATÉGICO</div>
+                        <div class="stage-subtitle">Sistema de Logística Planificada (SELP)</div>
+                    </div>
+                    <div class="stage-content">
+                        <ul class="phase-list">
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: var(--secondary);">3.1</div>
+                                <div class="phase-text">Red Logística de Intercambio Soberano</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: var(--secondary);">3.2</div>
+                                <div class="phase-text">Banco de Intercambio de Mercancías</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: var(--secondary);">3.3</div>
+                                <div class="phase-text">Distribución Planificada a Población</div>
+                            </li>
+                            <li class="phase-item">
+                                <div class="phase-number" style="background: var(--secondary);">3.4</div>
+                                <div class="phase-text">Centro de Inteligencia Alimentaria</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sistema Respiratorio -->
+    <section class="respiratory-system" id="system">
+        <div class="container">
+            <h2 class="section-title">EL SISTEMA RESPIRATORIO ESTRATÉGICO</h2>
+            
+            <div class="system-card animate">
+                <div class="system-title">
+                    <span class="system-icon">🔄</span>
+                    CIRCUITO VIRTUOSO DE INTERCAMBIO
+                </div>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    Un <strong>banco de intercambio de mercancías</strong> donde el Estado garantiza el flujo bidireccional:
+                </p>
+                <div sty
